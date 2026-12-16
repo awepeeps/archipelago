@@ -53,26 +53,27 @@ the season's player table.
   relative to its working directory, keyed by `UniqueID`. Run it from its own
   directory so those folders stay together.
 
-## Session test setup (own app, mikan temporary)
+## Dedicated Discord application and Test setup
 
-The 2026-12-17 owner session tests the bot on its **own Discord application**,
-separate from Shamiko-Bot and Vocard:
+The bot can run on its **own Discord application**, separate from the other
+server bots:
 
-- Owner creates the `Archipelago Bridge` application (Message Content intent,
-  scopes `bot` + `applications.commands`, permissions View Channels, Send
-  Messages, Read Message History, Embed Links, Attach Files; no Administrator).
-- Token lives only in OpenBao `discord/prod/BRIDGEIPELAGO_TOKEN`, never in
-  `config.json` in Git or chat.
-- Until the Friday launch and the owner's yes, run it temporarily on mikan with
-  the `awepeeps/test-discord` dev runner
-  (`python3 bots/mikan/devctl.py start bridgeipelago --bridgeipelago-config
-  /private/overrides.json`). The temporary stack writes a mode-0600 config in
-  its scratch dir from the template and deletes it on teardown; no public port.
-- Test in the personal Bot Lab and Awepeeps-Test with a disposable room/seed
-  and the spectator slot (or the Test channel's existing slot). Do not point
-  it at a production Awepeeps room until the approved production deploy.
-- It connects to Archipelago and Discord only; it does not touch the Minecraft
-  server or Minecraft roles.
+- Create the `Archipelago Bridge` application with the **Message Content**
+  intent, scopes `bot` + `applications.commands`, and permissions View
+  Channels, Send Messages, Read Message History, Embed Links, Attach Files.
+  No Administrator and no Manage Server. Do not reuse a person's account or
+  another bot's identity.
+- Keep the canonical token in the private secret store, never in Git, chat or
+  the repository. A local test config (mode 0600 outside Git) is a temporary
+  copy and is deleted after the test; the ignored local `config.json` used for
+  a live run is also private and must never be committed.
+- Test on a private/Test Discord server with a disposable Archipelago room and
+  a **dedicated spectator slot** (never point it at a real player's slot). The
+  config template includes `MetaConfig.LanguageFile: en`; keep that value to
+  avoid `LANG_KEY_ERROR` on startup.
+- Do not point it at a production room or season until after the Friday launch
+  and the owner's explicit approval. The bot connects to Archipelago and
+  Discord only; it does not touch the Minecraft server or Minecraft roles.
 
 ## Host on Linux
 
