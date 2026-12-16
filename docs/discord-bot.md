@@ -53,6 +53,27 @@ the season's player table.
   relative to its working directory, keyed by `UniqueID`. Run it from its own
   directory so those folders stay together.
 
+## Session test setup (own app, mikan temporary)
+
+The 2026-12-17 owner session tests the bot on its **own Discord application**,
+separate from Shamiko-Bot and Vocard:
+
+- Owner creates the `Archipelago Bridge` application (Message Content intent,
+  scopes `bot` + `applications.commands`, permissions View Channels, Send
+  Messages, Read Message History, Embed Links, Attach Files; no Administrator).
+- Token lives only in OpenBao `discord/prod/BRIDGEIPELAGO_TOKEN`, never in
+  `config.json` in Git or chat.
+- Until the Friday launch and the owner's yes, run it temporarily on mikan with
+  the `awepeeps/test-discord` dev runner
+  (`python3 bots/mikan/devctl.py start bridgeipelago --bridgeipelago-config
+  /private/overrides.json`). The temporary stack writes a mode-0600 config in
+  its scratch dir from the template and deletes it on teardown; no public port.
+- Test in the personal Bot Lab and Awepeeps-Test with a disposable room/seed
+  and the spectator slot (or the Test channel's existing slot). Do not point
+  it at a production Awepeeps room until the approved production deploy.
+- It connects to Archipelago and Discord only; it does not touch the Minecraft
+  server or Minecraft roles.
+
 ## Host on Linux
 
 1. Install prerequisites (skip any already present):
