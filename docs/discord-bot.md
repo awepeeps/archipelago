@@ -71,8 +71,8 @@ server bots:
   a **dedicated spectator slot** (never point it at a real player's slot). The
   config template includes `MetaConfig.LanguageFile: en`; keep that value to
   avoid `LANG_KEY_ERROR` on startup.
-- Do not point it at a production room or season until after the Friday launch
-  and the owner's explicit approval. The bot connects to Archipelago and
+- Do not point it at a production room or season without the owner's explicit
+  approval and an approved room/season. The bot connects to Archipelago and
   Discord only; it does not touch the Minecraft server or Minecraft roles.
 
 ## Host on Linux
