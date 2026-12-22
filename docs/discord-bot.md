@@ -7,6 +7,12 @@ which connects to the room as a **spectator slot**. This document is the
 reusable procedure; the season README records the specific bot slot for that
 session.
 
+## Current status
+
+As of December 21, 2026 the bot is not running: nothing runs it on `mikan` or
+`shamiko`, and no next session is set up. Bringing it back on its own Discord
+application is [issue #16](https://github.com/awepeeps/archipelago/issues/16).
+
 ## Spectator slot model
 
 - The bot input uses `game: Archipelago`. That game maps to Archipelago's hidden
@@ -39,7 +45,7 @@ the season's player table.
 - `config.json` contains the Discord bot token and the room password. Never
   commit it, the token, the password, or the bot's data folders.
 - Keep the canonical clone beside the other repositories under
-  `<workspace>/projects/repos/awepeeps-bridgeipelago`, outside this repository.
+  `~/Projects/deathpie/awepeeps/awepeeps-bridgeipelago`, outside this repository.
   Keep the Linux virtual environment in `~/.local/share/bridgeipelago/venv`; it
   is runtime data, not another source checkout.
 - A repo-local clone under the ignored `bridgeipelago/` path is recognized by
@@ -81,10 +87,8 @@ server bots:
    `sudo apt update && sudo apt install -y git python3 python3-venv python3-pip`
 2. Clone the org repo's deployment branch, `awepeeps-patches`:
    ```bash
-   # Set this to the workspace root.
-   workspace="$HOME/projects"
-   git clone --branch awepeeps-patches https://github.com/awepeeps/awepeeps-bridgeipelago.git "$workspace/projects/repos/awepeeps-bridgeipelago"
-   cd "$workspace/projects/repos/awepeeps-bridgeipelago"
+   git clone --branch awepeeps-patches https://github.com/awepeeps/awepeeps-bridgeipelago.git ~/Projects/deathpie/awepeeps/awepeeps-bridgeipelago
+   cd ~/Projects/deathpie/awepeeps/awepeeps-bridgeipelago
    python3 -m venv ~/.local/share/bridgeipelago/venv
    ~/.local/share/bridgeipelago/venv/bin/python -m pip install --upgrade pip
    ~/.local/share/bridgeipelago/venv/bin/python -m pip install -r requirements.txt
@@ -186,7 +190,7 @@ Verify with `git branch --show-current` before starting or restarting it; do
 not switch that live checkout to `main`, which contains only the upstream bot.
 
 Create `~/.config/systemd/user/bridgeipelago.service` (replace `<user>` with the
-Linux username and `<workspace>` with `deathpie` or the owning workspace):
+Linux username):
 
 ```ini
 [Unit]
@@ -196,12 +200,12 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-WorkingDirectory=/home/<user>/projects/repos/awepeeps-bridgeipelago
+WorkingDirectory=/home/<user>/Projects/deathpie/awepeeps/awepeeps-bridgeipelago
 ExecStart=/home/<user>/.local/share/bridgeipelago/venv/bin/python -u -c "import multiprocessing as m, runpy; m.set_start_method('fork'); runpy.run_path('bridgeipelago.py', run_name='__main__')" config.json
 Restart=on-failure
 RestartSec=10
-StandardOutput=append:/home/<user>/projects/repos/awepeeps-bridgeipelago/bot.out
-StandardError=append:/home/<user>/projects/repos/awepeeps-bridgeipelago/bot.out
+StandardOutput=append:/home/<user>/Projects/deathpie/awepeeps/awepeeps-bridgeipelago/bot.out
+StandardError=append:/home/<user>/Projects/deathpie/awepeeps/awepeeps-bridgeipelago/bot.out
 
 [Install]
 WantedBy=default.target
@@ -223,7 +227,7 @@ systemctl --user status bridgeipelago
 ```
 
 Logs go to `journalctl --user -u bridgeipelago -f` and the appended
-`<workspace>/projects/repos/awepeeps-bridgeipelago/bot.out`. Stop or restart with
+`~/Projects/deathpie/awepeeps/awepeeps-bridgeipelago/bot.out`. Stop or restart with
 `systemctl --user stop|restart bridgeipelago`.
 
 ## Docker alternative
@@ -527,7 +531,7 @@ registered for with `$register`; server admins can request any slot. A bare
 
 The `awepeeps-patches` bot also registers the player commands as native Discord
 slash commands in the server containing the configured broadcast channel. Type
-`/` and select Shamiko-Bot to browse them. The existing `$` commands continue to
+`/` and select the bot's application to browse them. The existing `$` commands continue to
 work. Slash commands enforce the same broadcast channel restriction; confirmations
 and `/help` are private, catch-up and registration lists arrive by DM, and charts
 and requested hints are posted in the broadcast channel.

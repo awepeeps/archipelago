@@ -24,7 +24,7 @@ This repository organizes Archipelago multiworld configurations, setup reference
 - `.admin/`: local admin scripts and session id; this path is ignored and must stay local.
 - [Archipelago resources](Archipelago.md): general setup and community links.
 
-Spring and Summer 2026 are archived. Their historical YAMLs may retain `{player}` placeholders. New or active-season YAMLs use the literal in-game player name in `name:`.
+Spring and Summer 2026 are archived, and Fall 2026 finished on October 26, 2026. No next season has been set up yet. Archived YAMLs may retain `{player}` placeholders. New or active-season YAMLs use the literal in-game player name in `name:`.
 
 ## Preparing a session
 
