@@ -33,7 +33,8 @@ While connected to your own player slot, send these in your game's
 New hints spend points earned by checking locations; our default cost is
 described above. You can use hints while playing, before completing your goal.
 
-In Discord's `#archipelago-notifications`, Shamiko-Bot also offers:
+While the [tracking bot](discord-bot.md) is running, Discord's
+`#archipelago-notifications` also offers:
 
 - `/register slot:<your exact slot name>` to link your player slot first.
 - `/hints` to DM existing hints for your registered slots.
