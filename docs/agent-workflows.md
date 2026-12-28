@@ -8,7 +8,7 @@ For branch synchronization or GitHub account problems, use [Git workflow](git-wo
 
 | Task | First action | Required follow-up |
 |------|--------------|--------------------|
-| Set up dependencies | Run `just setup` | Requires Python, Git and just 1.33 or newer |
+| Set up dependencies | Run `just setup` | Requires Python, Git and just 1.59.0 or newer |
 | Diagnose a checkout/bot config | Run `just doctor` and `just config-check <private-config>` | Review redacted findings; verify trusted seed identity and exact DeathLink slot names |
 | Create a season or import inputs | Run `just scaffold --season <season> --dry-run` with the input flags | Review the mapping, scaffold, then validate |
 | Compare a renamed or normalized YAML | Run `just compare <before> <after>` | Treat any non-metadata diff as a settings change |

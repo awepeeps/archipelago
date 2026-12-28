@@ -55,7 +55,7 @@ Game-specific caveats belong in the season README. For example, Fall 2026 docume
 
 ## Common tasks
 
-Use `just` as the canonical entry point for humans and agents. Install Python, Git and `just` 1.33 or newer, then run `just setup` from the repository root. Scripts are maintained implementation sources behind the recipes. Run `just --list` for the full set; `just check` is the pre-review gate.
+Use `just` as the canonical entry point for humans and agents. Install Python, Git and `just` 1.59.0 or newer, then run `just setup` from the repository root. Scripts are maintained implementation sources behind the recipes. Run `just --list` for the full set; `just check` is the pre-review gate.
 
 ```sh
 just setup
