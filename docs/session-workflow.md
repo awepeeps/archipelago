@@ -19,7 +19,7 @@ Each season follows this shape:
   .secrets/revealed/<run-id>/    intentionally shared artifacts
 ```
 
-`YAML/.host.yaml` is a host configuration, not a player file. Its `Players` and `output` paths resolve inside the private run workspace that generation copies it into, not the installed Archipelago directory. Do not copy it into a player folder or treat repository-relative paths as Archipelago paths.
+`YAML/.host.yaml` is a host configuration, not a player file. Its `Players` and `output` paths are relative to the installed Archipelago directory. `just generate` does not use them: it passes the private run workspace's own `Players` and `output` folders on the command line. Do not copy it into a player folder or treat repository-relative paths as Archipelago paths.
 
 ## Local inputs and worktrees
 

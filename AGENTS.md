@@ -17,7 +17,7 @@ This is a documentation and configuration repository for Archipelago community s
 - Historical archived seasons may retain their original placeholders. Preserve them unless a maintainer explicitly requests a historical correction.
 - Name player files `player_game_vN.yaml`; use the game name in lowercase with spaces replaced by hyphens and all other punctuation removed (e.g. "Super Mario World" -> `super-mario-world`), and increment the version when replacing a configuration.
 - A `TBD` player YAML must set `game: TBD` as the placeholder until the player's game is chosen.
-- Season host paths such as `Players` and `output` resolve inside the private run workspace that `scripts/generate_session.py` copies them into, not the repository, season folder or installation.
+- Season host paths such as `Players` and `output` are relative to the Archipelago installation, not the repository or season folder. `scripts/generate_session.py` does not use them: it passes its private run workspace's own `Players` and `output` folders on the command line.
 
 ## ROMs, secrets, and APWorlds
 
