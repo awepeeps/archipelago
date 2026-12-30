@@ -1,6 +1,6 @@
 # Session Workflow
 
-This is the canonical operating procedure for creating, generating, and sharing an Awepeeps Archipelago session. Use `just` for every repository workflow; scripts remain implementation sources behind the recipes. Install Python, Git and `just` 1.33 or newer, then run `just setup` from the repository root. Paths are relative to that root unless absolute.
+This is the canonical operating procedure for creating, generating, and sharing an Awepeeps Archipelago session. Use `just` for every repository workflow; scripts remain implementation sources behind the recipes. Install Python, Git and `just` 1.59.0 or newer, then run `just setup` from the repository root. Paths are relative to that root unless absolute.
 
 Set variables before the recipe name: `just season="2026/3. Fall" archipelago="<installed-directory>" generate --dry-run`. The default season is `2026/3. Fall`; `archipelago` has no default, so always supply the actual installation directory. `input` and `output` default to the selected season's `YAML` and `.secrets/hidden` directories and can also be overridden. Arguments after the recipe name pass through as positional arguments, including quoted paths with spaces. `just --list` lists all recipes.
 
@@ -19,7 +19,7 @@ Each season follows this shape:
   .secrets/revealed/<run-id>/    intentionally shared artifacts
 ```
 
-`YAML/.host.yaml` is a host configuration, not a player file. Its `Players` and `output` paths are relative to the installed Archipelago directory. Do not copy it into a player folder or treat repository-relative paths as Archipelago paths.
+`YAML/.host.yaml` is a host configuration, not a player file. Its `Players` and `output` paths are relative to the installed Archipelago directory. `just generate` does not use them: it passes the private run workspace's own `Players` and `output` folders on the command line. Do not copy it into a player folder or treat repository-relative paths as Archipelago paths.
 
 ## Local inputs and worktrees
 

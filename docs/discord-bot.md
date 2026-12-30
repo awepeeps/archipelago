@@ -344,9 +344,9 @@ announcement. If the state file cannot be written, the same result can be sent
 on later passes until the write succeeds.
 
 Delivery isolates each result, so a bad message cannot block later ones. A
-failed send is retried on later passes with exponential backoff: five attempts
-in total, waiting 2, 4, 8, and 16 seconds between them. A result that keeps
-failing for about 30 seconds moves to a persisted deadletter list. Results
+failed send is retried on later passes with exponential backoff: 11 attempts
+in total, waiting from 2 seconds and doubling up to 300 seconds between them. A result that keeps
+failing for about 18.5 minutes moves to a persisted deadletter list. Results
 Discord permanently rejects (HTTP 400/403) move there at once. A deadlettered
 result is not retried afterwards and does not come back on restart. These retry
 limits are fixed in code, not read from `config.json`. Failures are logged as
@@ -395,7 +395,7 @@ when every DeathLink-enabled slot listed in `DailyPostConfig.DeathLinkSlots` sho
 `Goal Completed`. Release alone does not establish that goal completion.
 
 Set `DeathLinkSlots` in ignored local config to the exact names of all players
-with DeathLink enabled. For the current Fall session this is
+with DeathLink enabled. For the finished Fall 2026 session this was
 `["deathpie", "chickensalad"]`. Offline clients' participation cannot reliably be
 inferred from live tags or recorded deaths, so maintain this roster when settings
 change. Omitted/`null` means unknown and keeps scheduled death counts enabled;
@@ -487,7 +487,8 @@ for delivery and storage details.
 ## Registration and commands
 
 Commands only work in the broadcast channel (`#archipelago-notifications` for
-Awepeeps); the bot ignores messages everywhere else, including a separate debug
+Awepeeps), or in `DiscordChatChannel` if that optional key is set; the bot
+ignores messages everywhere else, including a separate debug
 channel if one is configured. Commands are
 case-sensitive and lowercase. `$register` links your Discord account to a slot; the other
 player commands act on your registered slot(s). Upstream reference:
@@ -512,8 +513,8 @@ registering the same slot again resumes where that account left off. Catch-up
 does not delete queue files, so they keep growing, and `$groupcheck` sends the
 whole file each time.
 
-Two `` requests sent at the same moment by one account run one after
-the other, so items are not sent twice. A bare `` (or `/register`
+Two `$ketchmeup` requests sent at the same moment by one account run one after
+the other, so items are not sent twice. A bare `$register` (or `/register`
 with a blank slot) replies with usage instead of registering anything. Slot
 names with characters Windows does not allow in file names (such as `:`) or
 device names such as `CON` now register normally; the bot stores their queue
@@ -580,7 +581,7 @@ other members get a refusal. `$setconfig` never echoes a password, token, or
 secret back to the channel. If the room password was ever typed in the
 channel, rotate it on the room. `UniqueID` values containing path separators or
 control characters are rejected. Bot commands are only read in the broadcast
-channel.
+channel, or in `DiscordChatChannel` when it is set.
 
 ## Notifications
 
@@ -680,7 +681,7 @@ the broadcast channel:
 `MetaConfig.FlavorDeathlink` replaces the "Received from" line with random flavor
 from the project's `modules/DeathlinkFlavor.py`. Every received death is also
 appended to `logs/<UniqueID>/DeathLog.txt`, which backs `$deathcount` and
-`$deathgraph`. `DeathlinkLottery` is unused.
+`/deathcount`. `DeathlinkLottery` is unused.
 
 ## Room or port changes
 

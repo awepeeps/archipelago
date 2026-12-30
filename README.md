@@ -32,7 +32,7 @@ Spring and Summer 2026 are archived, and Fall 2026 finished on October 26, 2026.
 2. Install each required APWorld manually into the Archipelago installation's `custom_worlds` directory. Review the source or release before installing an archive; this repository does not automatically install or trust third-party code.
 3. Obtain any required game files lawfully. ROMs are never stored or linked here. Keep local copies under the season's `.roms/` directory or another local-only location.
 4. Run `just generate --dry-run` with the selected season and installation to review the inputs. Actual generation copies player YAMLs from the season's `YAML/` directory without treating `.host.yaml` as a player file.
-5. Use the season's `YAML/.host.yaml` for host settings. Generation copies it into the private workspace; its `Players` and `output` paths resolve there rather than in the repository.
+5. Use the season's `YAML/.host.yaml` for host settings. Generation copies it into the private workspace but does not use its `Players` and `output` paths; it passes the workspace's own folders on the command line.
 6. Keep generated private spoilers, logs, and credentials in `.secrets/hidden/` or another ignored local directory. Move a file to `.secrets/revealed/` only when it is intentionally shareable.
 
 For the complete create, generate, publish, and archive workflow, see [Session workflow](docs/session-workflow.md). AI agents should also follow [Agent workflows](docs/agent-workflows.md). For the optional self-hosted Discord tracking bot, see [Discord bot](docs/discord-bot.md).
@@ -55,7 +55,7 @@ Game-specific caveats belong in the season README. For example, Fall 2026 docume
 
 ## Common tasks
 
-Use `just` as the canonical entry point for humans and agents. Install Python, Git and `just` 1.33 or newer, then run `just setup` from the repository root. Scripts are maintained implementation sources behind the recipes. Run `just --list` for the full set; `just check` is the pre-review gate.
+Use `just` as the canonical entry point for humans and agents. Install Python, Git and `just` 1.59.0 or newer, then run `just setup` from the repository root. Scripts are maintained implementation sources behind the recipes. Run `just --list` for the full set; `just check` is the pre-review gate.
 
 ```sh
 just setup
